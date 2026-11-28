@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}DigiMart — Shop • Sell • Earn • Deliver{% endblock %}
+
+{% block content %}
+<section class="hero-banner" style="margin-bottom: 2rem;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: center; position: relative; z-index: 2;">
+    <div>
+      <span class="badge" style="background: #ff6b00; color: #fff; margin-bottom: 1rem; font-size: 0.8rem;">
+        SHOP • SELL • EARN • DELIVER
+      </span>
+      <h1 style="font-size: 2.65rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem;">
+        Welcome to <span style="color: #ff8c38;">DigiMart</span> — Your Complete Digital Marketplace.
+      </h1>
+      <p style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 1.75rem;">
+        Buy verified products, open your own seller storefront, or earn delivering local orders—all from one single verified ID.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <a href="{{ url_for('customer.shop') }}" class="btn-primary" style="background: #ff6b00; padding: 0.85rem 1.75rem;">
+          Explore Marketplace
+        </a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('seller.register') }}" class="btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3);">
+            Activate Seller / Rider Role
+          </a>
+        {% else %}
+          <a href="{{ url_for('auth.register') }}" class="btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3);">
+            Create Free DigiMart ID
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <img src="{{ url_for('static', filename='images/logo/digimart_logo.png') }}"
+           alt="DigiMart Banner"
+           style="max-width: 100%; max-height: 270px; background: #ffffff; padding: 1.25rem; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.28);" />
+    </div>
+  </div>
+</section>
+
+<!-- 4 PILLARS STRIP FROM YOUR DIGIMART BRAND -->
+<section class="kpi-grid" style="margin-bottom: 2.25rem;">
+  <div class="card-premium" style="text-align: center; padding: 1.25rem;">
+    <div style="font-size: 1.6rem; margin-bottom: 0.35rem;">🛒</div>
+    <h3 style="font-size: 1rem; color: #0a2558;">Buy Products</h3>
+    <p style="font-size: 0.82rem; color: var(--text-secondary);">Verified local & national sellers</p>
+  </div>
+  <div class="card-premium" style="text-align: center; padding: 1.25rem;">
+    <div style="font-size: 1.6rem; margin-bottom: 0.35rem;">🏪</div>
+    <h3 style="font-size: 1rem; color: #ff6b00;">Sell Your Products</h3>
+    <p style="font-size: 0.82rem; color: var(--text-secondary);">Launch your store in minutes</p>
+  </div>
+  <div class="card-premium" style="text-align: center; padding: 1.25rem;">
+    <div style="font-size: 1.6rem; margin-bottom: 0.35rem;">🛵</div>
+    <h3 style="font-size: 1rem; color: #0a2558;">Get Delivery Service</h3>
+    <p style="font-size: 0.82rem; color: var(--text-secondary);">Live GPS & OTP-verified doorstep drop</p>
+  </div>
+  <div class="card-premium" style="text-align: center; padding: 1.25rem;">
+    <div style="font-size: 1.6rem; margin-bottom: 0.35rem;">🛡️</div>
+    <h3 style="font-size: 1rem; color: #0a2558;">Safe & Secure Transactions</h3>
+    <p style="font-size: 0.82rem; color: var(--text-secondary);">Escrow-protected payouts & wallet</p>
+  </div>
+</section>
+
+<!-- QUICK SEARCH & PIN CHECK BAR -->
+<section class="card-premium" style="margin-bottom: 2.5rem;">
+  <form action="{{ url_for('customer.shop') }}" method="GET" style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+    <div>
+      <label class="form-label">Search DigiMart Products</label>
+      <input type="text" name="q" class="form-control" placeholder="Search electronics, fashion, home essentials..." />
+    </div>
+    <div>
+      <label class="form-label">Category</label>
+      <select name="category" class="form-control">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label">Delivery PIN Code</label>
+      <input type="text" name="pin" oninput="validatePinInput(this)" class="form-control" placeholder="e.g. 700001" />
+    </div>
+    <button type="submit" class="btn-primary" style="height: 44px;">Search</button>
+  </form>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+    <h2 style="font-size: 1.5rem; font-weight: 800;">Featured DigiMart Picks</h2>
+    <a href="{{ url_for('customer.shop') }}" style="color: #ff6b00; font-weight: 700; font-size: 0.9rem;">View All Products &rarr;</a>
+  </div>
+  <div class="product-grid">
+    {% for product in featured_products %}
+      {% include 'components/product_card.html' %}
+    {% else %}
+      <p style="color: var(--text-muted);">No products listed yet. Activate a Seller account to publish your first product!</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

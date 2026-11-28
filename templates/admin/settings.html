@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Platform Settings & Pages — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <!-- 1. COMMISSION & DELIVERY RATES -->
+    <div class="card-premium">
+      <h2 style="margin-bottom: 1rem;">Commission & Delivery Fee Rules</h2>
+      <form method="POST" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end;">
+        <input type="hidden" name="form_type" value="fees" />
+        <div>
+          <label class="form-label">Default Marketplace Commission (%)</label>
+          <input type="number" step="0.5" name="commission_percent" value="{{ config['DEFAULT_COMMISSION_PERCENT'] }}" class="form-control" />
+        </div>
+        <div>
+          <label class="form-label">Base Delivery Charge per Shipment (₹)</label>
+          <input type="number" step="1" name="delivery_charge" value="{{ config['DEFAULT_DELIVERY_CHARGE'] }}" class="form-control" />
+        </div>
+        <button type="submit" class="btn-primary" style="height: 44px;">Save Rates</button>
+      </form>
+    </div>
+
+    <!-- 2. EDITABLE PUBLIC PAGES (ABOUT, CONTACT, PRIVACY, TERMS) -->
+    <h2 style="font-size: 1.35rem; font-weight: 800;">Edit Public Website Pages</h2>
+    {% for slug, p in pages.items() %}
+      <div class="card-premium">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <h3>{{ slug|upper }} Page</h3>
+          <small style="color: var(--text-muted);">Last updated: {{ p.updated_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+        </div>
+        <form method="POST">
+          <input type="hidden" name="form_type" value="cms_page" />
+          <input type="hidden" name="slug" value="{{ slug }}" />
+          <div class="form-group">
+            <label class="form-label">Page Heading</label>
+            <input type="text" name="title" value="{{ p.title }}" required class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Page Content (Supports multiple paragraphs)</label>
+            <textarea name="content" rows="4" required class="form-control">{{ p.content }}</textarea>
+          </div>
+          {% if slug == 'contact' %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+              <div class="form-group"><label class="form-label">Support Email</label><input type="email" name="contact_email" value="{{ p.contact_email }}" class="form-control" /></div>
+              <div class="form-group"><label class="form-label">Support Phone</label><input type="text" name="contact_phone" value="{{ p.contact_phone }}" class="form-control" /></div>
+              <div class="form-group"><label class="form-label">Operating Hours</label><input type="text" name="contact_hours" value="{{ p.contact_hours }}" class="form-control" /></div>
+            </div>
+          {% endif %}
+          <button type="submit" class="btn-primary">Publish {{ slug|title }} Changes</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

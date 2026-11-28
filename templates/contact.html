@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — DigiMart{% endblock %}
+{% block content %}
+<div class="card-premium" style="max-width: 680px; margin: 0 auto; padding: 2.25rem;">
+  <h1 style="margin-bottom: 0.75rem;">{{ page.title }}</h1>
+  <div style="color: var(--text-secondary); white-space: pre-line; margin-bottom: 1.5rem;">{{ page.content }}</div>
+  <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-md); line-height: 1.9;">
+    <div><strong>Support Email:</strong> {{ page.contact_email }}</div>
+    <div><strong>Helpline Phone:</strong> {{ page.contact_phone }}</div>
+    <div><strong>Working Hours:</strong> {{ page.contact_hours }}</div>
+  </div>
+</div>
+{% endblock %}

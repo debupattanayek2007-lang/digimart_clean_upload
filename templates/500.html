@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Server Error (500){% endblock %}
+{% block content %}
+<div class="card-premium" style="text-align: center; padding: 4rem 2rem; max-width: 560px; margin: 2rem auto;">
+  <h1 style="font-size: 3.5rem; color: var(--danger);">500</h1>
+  <h2 style="margin-bottom: 0.75rem;">Something Went Wrong</h2>
+  <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">An unexpected error occurred. Our transaction rollback kept your data safe.</p>
+  <a href="{{ url_for('home.index') }}" class="btn-primary">Return Home</a>
+</div>
+{% endblock %}

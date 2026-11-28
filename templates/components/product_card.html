@@ -1,0 +1,41 @@
+<div class="product-card">
+  <div>
+    <a href="{{ url_for('products.product_detail', product_id=product.id) }}">
+      <img src="{{ url_for('static', filename=product.primary_image) }}"
+           onerror="this.src='https://placehold.co{{ product.name|urlencode }}'"
+           alt="{{ product.name }}" class="product-thumb" />
+    </a>
+    <div class="product-body">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+        <span class="badge badge-info">{{ product.category.name }}</span>
+        <span style="font-size: 0.78rem; color: var(--text-muted);">★ {{ "%.1f"|format(product.rating_avg) }} ({{ product.review_count }})</span>
+      </div>
+      <a href="{{ url_for('products.product_detail', product_id=product.id) }}">
+        <h3 style="font-size: 1.02rem; font-weight: 700; margin-bottom: 0.25rem;">{{ product.name }}</h3>
+      </a>
+      <p style="font-size: 0.8rem; color: var(--text-secondary);">Sold by <strong>{{ product.seller.shop_name }}</strong></p>
+    </div>
+  </div>
+
+  <div class="product-body" style="padding-top: 0;">
+    <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.85rem;">
+      <span style="font-size: 1.2rem; font-weight: 800;">{{ product.selling_price|currency }}</span>
+      {% if product.discount_percent > 0 %}
+        <span style="font-size: 0.82rem; text-decoration: line-through; color: var(--text-muted);">{{ product.price|currency }}</span>
+        <span class="badge badge-success">{{ product.discount_percent|int }}% OFF</span>
+      {% endif %}
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+      <form action="{{ url_for('cart.add_item', product_id=product.id) }}" method="POST" style="flex: 1;">
+        <button type="submit" class="btn-primary" style="width: 100%;" {% if product.stock_available <= 0 %}disabled{% endif %}>
+          {% if product.stock_available > 0 %}Add to Cart{% else %}Out of Stock{% endif %}
+        </button>
+      </form>
+      {% if current_user.is_authenticated %}
+        <form action="{{ url_for('wishlist.toggle_wishlist', product_id=product.id) }}" method="POST">
+          <button type="submit" class="btn-outline" title="Save to Wishlist">♥</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

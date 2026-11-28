@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}DigiMart — Shop • Sell • Earn • Deliver{% endblock %}</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div style="background: #ff6b00; color: #ffffff; text-align: center; padding: 0.45rem 1rem; font-size: 0.82rem; font-weight: 700;">
+    DEMO SANDBOX MODE — Test Customer, Seller &amp; Delivery workflows freely. Do NOT send real UPI money; no physical goods are shipped.
+  </div>
+
+  {% include 'components/navbar.html' %}
+
+  <main class="page-wrapper">
+    {% include 'components/alerts.html' %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'components/footer.html' %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

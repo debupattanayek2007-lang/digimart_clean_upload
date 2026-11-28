@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Support Tickets — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    {% for t in tickets %}
+      <div class="card-premium">
+        <div style="display: flex; justify-content: space-between;">
+          <strong>{{ t.ticket_uid }} — {{ t.subject }} (User: {{ t.user.public_uid }})</strong>
+          <span class="badge badge-info">{{ t.status|upper }}</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.5rem 0;">{{ t.message }}</p>
+        <form method="POST" style="display: flex; gap: 0.6rem;">
+          <input type="hidden" name="ticket_id" value="{{ t.id }}" />
+          <input type="text" name="admin_reply" value="{{ t.admin_reply or '' }}" required placeholder="Write resolution reply..." class="form-control" />
+          <button type="submit" class="btn-primary">Resolve</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
