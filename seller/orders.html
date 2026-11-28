@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Manage Seller Orders — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div>
+    <h1 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 1.25rem;">Incoming & Active Orders</h1>
+    {% for order in orders %}
+      <div class="card-premium" style="margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+          <div>
+            <strong>{{ order.order_number }}</strong> • Customer: {{ order.shipping_name }} ({{ order.shipping_pin_code }})
+          </div>
+          <span class="badge badge-info">{{ order.order_status }}</span>
+        </div>
+
+        <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.85rem;">
+          Items: {% for i in order.items %}{{ i.product_name }} (x{{ i.quantity }}){% if not loop.last %}, {% endif %}{% endfor %}
+          • Net Seller Credit: <strong>{{ order.seller_net_amount|currency }}</strong> (Commission: {{ order.commission_amount|currency }})
+        </div>
+
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          {% if order.order_status in ['Order Placed', 'Seller Notified'] %}
+            <form action="{{ url_for('seller.update_order_status', order_id=order.id) }}" method="POST">
+              <input type="hidden" name="next_status" value="Order Accepted" />
+              <button type="submit" class="btn-primary">Accept Order</button>
+            </form>
+            <form action="{{ url_for('seller.update_order_status', order_id=order.id) }}" method="POST">
+              <input type="hidden" name="next_status" value="Cancelled" />
+              <button type="submit" class="btn-outline" style="color: var(--danger);">Reject</button>
+            </form>
+          {% elif order.order_status == 'Order Accepted' %}
+            <form action="{{ url_for('seller.update_order_status', order_id=order.id) }}" method="POST">
+              <input type="hidden" name="next_status" value="Preparing Order" />
+              <button type="submit" class="btn-primary">Start Packing Order</button>
+            </form>
+          {% elif order.order_status == 'Preparing Order' %}
+            <form action="{{ url_for('seller.update_order_status', order_id=order.id) }}" method="POST">
+              <input type="hidden" name="next_status" value="Ready for Pickup" />
+              <button type="submit" class="btn-primary">Mark Ready for Pickup (Broadcast to Riders)</button>
+            </form>
+          {% endif %}
+        </div>
+
+        <!-- SELLER <-> CUSTOMER LIVE ORDER CHAT -->
+        <div style="border-top: 1px solid var(--border-light); padding-top: 0.9rem;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.5rem;">
+            Customer Messages ({{ order.chat_messages|length }})
+          </div>
+          {% if order.chat_messages %}
+            <div style="max-height: 180px; overflow-y: auto; background: #f8fafc; padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 0.65rem; display: flex; flex-direction: column; gap: 0.45rem;">
+              {% for msg in order.chat_messages %}
+                <div style="align-self: {% if msg.sender_id == current_user.id %}flex-end{% else %}flex-start{% endif %}; max-width: 80%; background: {% if msg.sender_id == current_user.id %}var(--brand-primary){% else %}#ffffff{% endif %}; color: {% if msg.sender_id == current_user.id %}#ffffff{% else %}var(--text-primary){% endif %}; padding: 0.5rem 0.8rem; border-radius: 12px; border: 1px solid var(--border-light); font-size: 0.84rem;">
+                  <div style="font-size: 0.7rem; opacity: 0.8;">{{ msg.sender.full_name }} ({{ msg.sender_role|title }})</div>
+                  <div>{{ msg.message }}</div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <form action="{{ url_for('orders.send_order_chat', order_id=order.id) }}" method="POST" style="display: flex; gap: 0.5rem;">
+            <input type="text" name="message" required placeholder="Reply to {{ order.shipping_name }}..." class="form-control" style="padding: 0.45rem 0.75rem; font-size: 0.86rem;" />
+            <button type="submit" class="btn-outline" style="padding: 0.45rem 0.9rem;">Send</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="card-premium"><p style="color: var(--text-muted);">No orders for your shop yet.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

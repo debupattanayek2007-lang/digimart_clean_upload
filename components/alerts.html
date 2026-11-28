@@ -1,0 +1,16 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.25rem;">
+      {% for category, message in messages %}
+        <div class="alert-banner alert-{{ category }}" style="padding: 0.85rem 1.15rem; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+          {% if category == 'success' %}background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+          {% elif category == 'danger' %}background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
+          {% elif category == 'warning' %}background: #fffbeb; color: #92400e; border: 1px solid #fde68a;
+          {% else %}background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;{% endif %}">
+          <span>{{ message }}</span>
+          <button type="button" onclick="this.parentElement.remove()" style="background: none; border: none; font-size: 1.1rem; cursor: pointer; color: inherit;">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit Storefront — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="card-premium" style="max-width: 600px;">
+    <h2 style="margin-bottom: 1rem;">Edit Storefront Details</h2>
+    {% set s = current_user.seller_profile %}
+    <form method="POST">
+      <div class="form-group"><label class="form-label">Shop Name</label><input type="text" name="shop_name" value="{{ s.shop_name }}" required class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Shop Description</label><textarea name="shop_description" rows="3" class="form-control">{{ s.shop_description or '' }}</textarea></div>
+      <div class="form-group"><label class="form-label">Pickup Address</label><input type="text" name="pickup_address" value="{{ s.pickup_address }}" required class="form-control" /></div>
+      <div class="form-group"><label class="form-label">UPI ID</label><input type="text" name="upi_id" value="{{ s.upi_id or '' }}" class="form-control" /></div>
+      <button type="submit" class="btn-primary">Save Storefront</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

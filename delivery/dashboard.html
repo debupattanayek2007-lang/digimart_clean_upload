@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Delivery Partner Console — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <!-- ONLINE/OFFLINE STATUS BAR -->
+    <div class="card-premium" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.45rem; font-weight: 800;">Delivery Partner Console</h1>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">{{ partner.vehicle_type }} ({{ partner.vehicle_number }}) • PIN Zones: {{ partner.service_pin_codes }}</p>
+      </div>
+      <form action="{{ url_for('delivery.toggle_online') }}" method="POST">
+        <button type="submit" class="btn-primary" style="{% if not partner.is_online %}background: #64748b;{% endif %}">
+          {% if partner.is_online %}● ONLINE (Accepting Jobs){% else %}○ OFFLINE (Tap to Go Online){% endif %}
+        </button>
+      </form>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Withdrawable Earnings</div><div class="kpi-value" style="color: var(--success);">{{ partner.withdrawable_balance|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Lifetime Earnings</div><div class="kpi-value">{{ partner.total_earned|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed Deliveries</div><div class="kpi-value">{{ partner.completed_deliveries }}</div></div>
+    </div>
+
+    <!-- MY ACTIVE DELIVERIES (OTP VERIFICATION) -->
+    <div class="card-premium">
+      <h2 style="margin-bottom: 1rem;">My Active Deliveries</h2>
+      {% for d in active_deliveries %}
+        <div style="padding: 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 0.85rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <strong>Order {{ d.order.order_number }} • Payout: {{ d.delivery_fee|currency }}</strong>
+            <span class="badge badge-info">{{ d.order.order_status }}</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);"><strong>Pickup:</strong> {{ d.pickup_address }}</p>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.85rem;"><strong>Drop:</strong> {{ d.drop_address }} ({{ d.order.shipping_mobile }})</p>
+
+          {% if d.status == 'assigned' %}
+            <form action="{{ url_for('delivery.update_stage', delivery_id=d.id) }}" method="POST">
+              <input type="hidden" name="stage" value="picked_up" />
+              <button type="submit" class="btn-primary">Confirm Parcel Picked Up from Seller</button>
+            </form>
+          {% elif d.status == 'picked_up' %}
+            <form action="{{ url_for('delivery.update_stage', delivery_id=d.id) }}" method="POST">
+              <input type="hidden" name="stage" value="out_for_delivery" />
+              <button type="submit" class="btn-primary">Mark Out for Delivery</button>
+            </form>
+          {% elif d.status == 'out_for_delivery' %}
+            <form action="{{ url_for('delivery.confirm_otp', delivery_id=d.id) }}" method="POST" style="display: flex; gap: 0.6rem; max-width: 380px;">
+              <input type="text" name="delivery_otp" oninput="validateOtpInput(this)" required placeholder="Customer 4-digit OTP" class="form-control" />
+              <button type="submit" class="btn-primary">Verify & Complete</button>
+            </form>
+          {% endif %}
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted);">No active deliveries in progress.</p>
+      {% endfor %}
+    </div>
+
+    <!-- AVAILABLE PICKUP JOBS -->
+    <div class="card-premium">
+      <h2 style="margin-bottom: 1rem;">Available Delivery Requests (Ready for Pickup)</h2>
+      {% for job in available_jobs %}
+        <div style="padding: 1rem; border: 1px solid #c7d2fe; background: #eef2ff40; border-radius: var(--radius-md); margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <strong>{{ job.order.order_number }}</strong> • Delivery Fee: <strong style="color: var(--success);">{{ job.delivery_fee|currency }}</strong>
+            <div style="font-size: 0.84rem; color: var(--text-secondary);">Pickup: {{ job.pickup_address }} &rarr; Drop: {{ job.drop_address }}</div>
+          </div>
+          <form action="{{ url_for('delivery.accept_job', delivery_id=job.id) }}" method="POST">
+            <button type="submit" class="btn-primary">Accept Delivery Job</button>
+          </form>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted);">{% if partner.is_online %}No open pickup jobs right now.{% else %}Switch to ONLINE above to receive delivery jobs.{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% if partner.is_online %}
+  <div class="card-premium" style="margin-top: 1.5rem; border-left: 4px solid var(--success);">
+    <strong>Satellite GPS Telemetry:</strong> <span id="gpsLiveStatus">Initializing GPS...</span>
+  </div>
+  <script src="{{ url_for('static', filename='js/tracking.js') }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      startPartnerGpsBroadcast("gpsLiveStatus");
+    });
+  </script>
+{% endif %}

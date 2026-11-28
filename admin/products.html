@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Manage Products — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Product</th><th>Seller</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td><code>{{ p.product_code }}</code></td>
+            <td><strong>{{ p.name }}</strong></td>
+            <td>{{ p.seller.shop_name }}</td>
+            <td>{{ p.selling_price|currency }}</td>
+            <td><span class="badge {% if p.approval_status == 'approved' %}badge-success{% else %}badge-danger{% endif %}">{{ p.approval_status|upper }}</span></td>
+            <td>
+              <form action="{{ url_for('admin.product_decision', product_id=p.id) }}" method="POST" style="display: flex; gap: 0.4rem;">
+                <button name="approval_status" value="approved" class="btn-outline" style="padding: 0.3rem 0.65rem;">Approve</button>
+                <button name="approval_status" value="rejected" class="btn-outline" style="padding: 0.3rem 0.65rem; color: var(--danger);">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

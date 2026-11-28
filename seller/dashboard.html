@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Seller Dashboard — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Escrow Balance (Pending Delivery)</div>
+        <div class="kpi-value" style="color: var(--warning);">{{ seller.escrow_balance|currency }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Withdrawable Balance</div>
+        <div class="kpi-value" style="color: var(--success);">{{ seller.withdrawable_balance|currency }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Products</div>
+        <div class="kpi-value">{{ products|length }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value">{{ orders|length }}</div>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Recent Shop Orders</h2>
+        <a href="{{ url_for('seller.add_product') }}" class="btn-primary">+ Add Product</a>
+      </div>
+
+      {% for order in orders[:5] %}
+        <div style="padding: 1rem 0; border-bottom: 1px solid var(--border-light); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <strong>{{ order.order_number }}</strong> • {{ order.shipping_name }} ({{ order.shipping_pin_code }})
+            <div style="font-size: 0.84rem; color: var(--text-secondary);">Net Payout: <strong>{{ order.seller_net_amount|currency }}</strong> • Status: <span class="badge badge-info">{{ order.order_status }}</span></div>
+          </div>
+          <a href="{{ url_for('seller.orders') }}" class="btn-outline" style="padding: 0.4rem 0.85rem;">Manage Workflow</a>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted);">No orders received yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

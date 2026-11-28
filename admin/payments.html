@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Management — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 0.75rem;">Marketplace Governance Module</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">Manage approvals, automated rider assignments, commissions, and financial ledgers from your Admin Control Center.</p>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="{{ url_for('admin.dashboard') }}" class="btn-primary">Admin Overview</a>
+      <a href="{{ url_for('admin.sellers') }}" class="btn-outline">Sellers</a>
+      <a href="{{ url_for('admin.delivery_partners') }}" class="btn-outline">Riders</a>
+      <a href="{{ url_for('admin.orders') }}" class="btn-outline">Orders</a>
+      <a href="{{ url_for('admin.reports') }}" class="btn-outline">Reports</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

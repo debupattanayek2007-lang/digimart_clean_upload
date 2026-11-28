@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Orders — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div>
+    <h1 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 1.25rem;">My Orders & Live Tracking</h1>
+    {% for order in orders %}
+      {% include 'components/order_card.html' %}
+    {% else %}
+      <div class="card-premium" style="text-align: center; padding: 3rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">No orders found yet.</p>
+        <a href="{{ url_for('customer.shop') }}" class="btn-primary">Browse Marketplace</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Manage Users — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>User ID</th><th>Name & Contact</th><th>Roles</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td><code>{{ u.public_uid }}</code></td>
+            <td><strong>{{ u.full_name }}</strong><br><small>{{ u.email }} • {{ u.mobile }}</small></td>
+            <td>{{ u.available_roles|join(', ')|title }}</td>
+            <td><span class="badge {% if u.is_blocked %}badge-danger{% else %}badge-success{% endif %}">{{ 'BLOCKED' if u.is_blocked else 'ACTIVE' }}</span></td>
+            <td>
+              {% if not u.is_admin %}
+                <form action="{{ url_for('admin.toggle_block_user', user_id=u.id) }}" method="POST">
+                  <button type="submit" class="btn-outline" style="padding: 0.35rem 0.75rem;">{{ 'Unblock' if u.is_blocked else 'Block' }}</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

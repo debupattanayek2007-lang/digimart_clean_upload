@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Manage Delivery Partners — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Rider & Vehicle</th><th>Licence</th><th>Status</th><th>Decision</th></tr></thead>
+      <tbody>
+        {% for p in partners %}
+          <tr>
+            <td><code>{{ p.partner_code }}</code></td>
+            <td><strong>{{ p.user.full_name }}</strong><br><small>{{ p.vehicle_type }} ({{ p.vehicle_number }})</small></td>
+            <td>{{ p.driving_license_no }}</td>
+            <td><span class="badge {% if p.approval_status == 'approved' %}badge-success{% elif p.approval_status == 'pending' %}badge-warning{% else %}badge-danger{% endif %}">{{ p.approval_status|upper }}</span></td>
+            <td>
+              <form action="{{ url_for('admin.delivery_decision', partner_id=p.id) }}" method="POST" style="display: flex; gap: 0.4rem;">
+                <button name="decision" value="approved" class="btn-primary" style="padding: 0.35rem 0.7rem;">Approve</button>
+                <button name="decision" value="suspended" class="btn-outline" style="padding: 0.35rem 0.7rem; color: var(--danger);">Suspend</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

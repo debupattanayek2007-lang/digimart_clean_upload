@@ -1,0 +1,26 @@
+<div class="card-premium" style="margin-bottom: 1rem;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+    <div>
+      <strong style="font-size: 1rem;">{{ order.order_number }}</strong>
+      <span style="font-size: 0.82rem; color: var(--text-secondary);"> • Seller: {{ order.seller.shop_name }}</span>
+    </div>
+    <span class="badge {% if order.order_status == 'Delivered' %}badge-success{% elif order.order_status == 'Cancelled' %}badge-danger{% else %}badge-info{% endif %}">
+      {{ order.order_status }}
+    </span>
+  </div>
+  <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+    {% for item in order.items %}
+      <span>{{ item.product_name }} (x{{ item.quantity }}){% if not loop.last %}, {% endif %}</span>
+    {% endfor %}
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light); font-size: 0.85rem;">
+    <div>
+      Total: <strong>{{ order.total_payable|currency }}</strong> • Delivery OTP:
+      <span class="badge badge-warning" style="font-family: monospace; font-size: 0.9rem;">{{ order.delivery_otp }}</span>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+      <a href="{{ url_for('orders.track_order', order_id=order.id) }}" class="btn-outline" style="padding: 0.4rem 0.85rem;">Live Track</a>
+      <a href="{{ url_for('orders.order_details', order_id=order.id) }}" class="btn-primary" style="padding: 0.4rem 0.85rem;">View Details</a>
+    </div>
+  </div>
+</div>

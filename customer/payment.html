@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Payment History — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Payment ID</th><th>Checkout Group</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in payments %}
+          <tr>
+            <td><code>{{ p.payment_uid }}</code></td>
+            <td>{{ p.checkout_group_id }}</td>
+            <td>{{ p.method }}</td>
+            <td><strong>{{ p.amount|currency }}</strong></td>
+            <td><span class="badge badge-success">{{ p.status|upper }}</span></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No payment records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

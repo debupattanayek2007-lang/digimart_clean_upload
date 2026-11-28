@@ -1,0 +1,17 @@
+<aside class="sidebar-card">
+  <div style="padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+    <div style="font-weight: 800; font-size: 0.95rem;">Admin Control</div>
+    <div style="font-size: 0.78rem; color: var(--text-muted);">Platform Governance</div>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="sidebar-link">Overview & KPIs</a>
+  <a href="{{ url_for('admin.users') }}" class="sidebar-link">Users</a>
+  <a href="{{ url_for('admin.sellers') }}" class="sidebar-link">Sellers & Approvals</a>
+  <a href="{{ url_for('admin.delivery_partners') }}" class="sidebar-link">Delivery Partners</a>
+  <a href="{{ url_for('admin.products') }}" class="sidebar-link">Products</a>
+  <a href="{{ url_for('admin.categories') }}" class="sidebar-link">Categories</a>
+  <a href="{{ url_for('admin.orders') }}" class="sidebar-link">All Orders & Dispatch</a>
+  <a href="{{ url_for('admin.withdrawals') }}" class="sidebar-link">Payout Withdrawals</a>
+  <a href="{{ url_for('admin.reports') }}" class="sidebar-link">Financial Reports</a>
+  <a href="{{ url_for('admin.support_tickets') }}" class="sidebar-link">Support Tickets</a>
+  <a href="{{ url_for('admin.settings') }}" class="sidebar-link">Platform Settings</a>
+</aside>

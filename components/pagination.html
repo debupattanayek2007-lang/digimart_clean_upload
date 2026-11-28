@@ -1,0 +1,21 @@
+{% if pagination and pagination.pages > 1 %}
+<nav style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+  {% if pagination.has_prev %}
+    <a href="?page={{ pagination.prev_num }}" class="btn-outline" style="padding: 0.45rem 0.85rem;">&laquo; Prev</a>
+  {% endif %}
+
+  {% for page_num in pagination.iter_pages() %}
+    {% if page_num %}
+      <a href="?page={{ page_num }}" class="{% if page_num == pagination.page %}btn-primary{% else %}btn-outline{% endif %}" style="padding: 0.45rem 0.85rem;">
+        {{ page_num }}
+      </a>
+    {% else %}
+      <span style="color: var(--text-muted);">...</span>
+    {% endif %}
+  {% endfor %}
+
+  {% if pagination.has_next %}
+    <a href="?page={{ pagination.next_num }}" class="btn-outline" style="padding: 0.45rem 0.85rem;">Next &raquo;</a>
+  {% endif %}
+</nav>
+{% endif %}

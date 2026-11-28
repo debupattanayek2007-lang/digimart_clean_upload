@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Digital Wallet — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="kpi-card">
+      <div class="kpi-label">Available Customer Wallet Balance</div>
+      <div class="kpi-value" style="color: var(--success);">{{ current_user.wallet.balance|currency if current_user.wallet else '₹0.00' }}</div>
+      <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.35rem;">Instant refunds and promotional credits appear here automatically.</p>
+    </div>
+
+    <div class="card-premium" style="max-width: 520px;">
+      <h3 style="margin-bottom: 0.5rem;">Add Money to Wallet</h3>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 1rem;">Top up your wallet for instant 1-click checkout across all sellers.</p>
+      <form action="{{ url_for('customer.wallet_topup') }}" method="POST" style="display: flex; gap: 0.75rem;">
+        <input type="number" name="amount" min="50" max="50000" step="50" required placeholder="Enter amount (₹50 - ₹50,000)" class="form-control" />
+        <button type="submit" class="btn-primary">Add Funds</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Txn ID</th><th>Type</th><th>Amount</th><th>Description</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+            <tr>
+              <td><code>{{ t.txn_uid }}</code></td>
+              <td><span class="badge {% if t.txn_type == 'credit' %}badge-success{% else %}badge-danger{% endif %}">{{ t.txn_type|upper }}</span></td>
+              <td><strong>{{ t.amount|currency }}</strong></td>
+              <td>{{ t.description }}</td>
+              <td>{{ t.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No wallet transactions yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Manage Payout Withdrawals — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>ID</th><th>User & Role</th><th>Amount</th><th>Destination</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for w in withdrawals %}
+          <tr>
+            <td><code>{{ w.withdrawal_uid }}</code></td>
+            <td>{{ w.user.full_name }} ({{ w.role_type|upper }})</td>
+            <td><strong>{{ w.amount|currency }}</strong></td>
+            <td>{{ w.payout_details }}</td>
+            <td><span class="badge badge-info">{{ w.status|upper }}</span></td>
+            <td>
+              {% if w.status == 'pending' %}
+                <form method="POST" style="display: flex; gap: 0.4rem;">
+                  <input type="hidden" name="withdrawal_id" value="{{ w.id }}" />
+                  <button name="action" value="approve" class="btn-primary" style="padding: 0.3rem 0.65rem;">Mark Paid</button>
+                  <button name="action" value="reject" class="btn-outline" style="padding: 0.3rem 0.65rem; color: var(--danger);">Reject</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

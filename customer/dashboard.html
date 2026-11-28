@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard — Digital Market{% endblock %}
+
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <!-- KPI OVERVIEW -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Unified User ID</div>
+        <div class="kpi-value" style="font-size: 1.35rem;">{{ current_user.public_uid }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Wallet Balance</div>
+        <div class="kpi-value" style="color: var(--success);">{{ current_user.wallet.balance|currency if current_user.wallet else '₹0.00' }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saved Wishlist</div>
+        <div class="kpi-value">{{ wishlist_count }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Roles</div>
+        <div class="kpi-value" style="font-size: 1.1rem; text-transform: capitalize;">{{ current_user.available_roles|join(', ') }}</div>
+      </div>
+    </div>
+
+    <!-- ROLE EXPANSION CTA CARDS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+      <div class="card-premium">
+        <h3 style="margin-bottom: 0.4rem;">Sell on Digital Market</h3>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          {% if current_user.seller_profile %}
+            Seller Status: <strong>{{ current_user.seller_profile.approval_status|upper }}</strong> ({{ current_user.seller_profile.shop_name }})
+          {% else %}
+            Launch your own shop under your existing User ID and start listing products.
+          {% endif %}
+        </p>
+        <a href="{{ url_for('seller.dashboard') if current_user.is_approved_seller else url_for('seller.register') }}" class="btn-primary">
+          {% if current_user.is_approved_seller %}Open Seller Dashboard{% elif current_user.seller_profile %}Check Verification{% else %}Become a Seller{% endif %}
+        </a>
+      </div>
+
+      <div class="card-premium">
+        <h3 style="margin-bottom: 0.4rem;">Deliver & Earn</h3>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          {% if current_user.delivery_profile %}
+            Rider Status: <strong>{{ current_user.delivery_profile.approval_status|upper }}</strong> ({{ current_user.delivery_profile.partner_code }})
+          {% else %}
+            Go online anytime, pick up local seller orders, and earn instant delivery payouts.
+          {% endif %}
+        </p>
+        <a href="{{ url_for('delivery.dashboard') if current_user.is_approved_delivery else url_for('delivery.register') }}" class="btn-outline">
+          {% if current_user.is_approved_delivery %}Open Delivery Console{% elif current_user.delivery_profile %}Check Verification{% else %}Become a Delivery Partner{% endif %}
+        </a>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div>
+      <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">Recent Orders</h2>
+      {% for order in recent_orders %}
+        {% include 'components/order_card.html' %}
+      {% else %}
+        <div class="card-premium" style="text-align: center; padding: 2.5rem;">
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">You haven't placed any orders yet.</p>
+          <a href="{{ url_for('customer.shop') }}" class="btn-primary">Start Shopping</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

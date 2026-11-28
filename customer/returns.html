@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Returns & Refunds — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 1rem;">Return & Refund Requests</h2>
+    {% for r in return_requests %}
+      <div style="padding: 0.85rem 0; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between;">
+        <div><strong>{{ r.return_uid }}</strong> — Order {{ r.order.order_number }} ({{ r.reason }})</div>
+        <span class="badge badge-info">{{ r.status|upper }}</span>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted);">No return requests submitted.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Secure Checkout — DigiMart{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem;">Secure Multi-Seller Checkout</h1>
+
+<form id="checkoutForm" action="{{ url_for('orders.place_order') }}" method="POST" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start;">
+  <input type="hidden" id="couponCodeInput" name="coupon_code" value="{{ summary['applied_coupon'] or '' }}" />
+  <input type="hidden" id="rzpOrderId" name="razorpay_order_id" value="" />
+  <input type="hidden" id="rzpPaymentId" name="razorpay_payment_id" value="" />
+  <input type="hidden" id="rzpSignature" name="razorpay_signature" value="" />
+
+  <div class="card-premium">
+    <h3 style="margin-bottom: 1rem;">1. Select Delivery Address</h3>
+    {% for addr in addresses %}
+      <label style="display: block; padding: 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 0.75rem; cursor: pointer;">
+        <input type="radio" name="address_id" value="{{ addr.id }}" {% if addr.is_default or loop.first %}checked{% endif %} required />
+        <strong>{{ addr.label }} — {{ addr.recipient_name }}</strong> ({{ addr.mobile }})
+        <div style="font-size: 0.86rem; color: var(--text-secondary); margin-left: 1.35rem;">{{ addr.formatted }}</div>
+      </label>
+    {% else %}
+      <p style="color: var(--danger);">No saved address found. <a href="{{ url_for('customer.add_address') }}" style="text-decoration: underline;">Add an address first</a>.</p>
+    {% endfor %}
+
+    <h3 style="margin: 1.5rem 0 1rem;">2. Select Payment Method</h3>
+    {% for code, label in payment_methods %}
+      <label style="display: block; padding: 0.85rem 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 0.6rem; cursor: pointer;">
+        <input type="radio" name="payment_method" value="{{ code }}" {% if loop.first %}checked{% endif %} />
+        <strong>{{ label }}</strong>
+      </label>
+    {% endfor %}
+  </div>
+
+  <div class="card-premium">
+    <h3 style="margin-bottom: 1rem;">Final Payable</h3>
+    <div style="font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; justify-content: space-between;"><span>Subtotal:</span><span>{{ summary['subtotal']|currency }}</span></div>
+      <div style="display: flex; justify-content: space-between;"><span>Delivery:</span><span>{{ summary['delivery_total']|currency }}</span></div>
+      <div style="display: flex; justify-content: space-between; color: var(--success);"><span>Discount:</span><span>-{{ summary['discount']|currency }}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; border-top: 1px solid var(--border-light); padding-top: 0.6rem;">
+        <span>Total:</span><span>{{ summary['grand_total']|currency }}</span>
+      </div>
+    </div>
+    <button type="button" id="payNowBtn" class="btn-primary" style="width: 100%; padding: 0.9rem;" {% if not addresses %}disabled{% endif %}>
+      Confirm & Pay {{ summary['grand_total']|currency }}
+    </button>
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://razorpay.com"></script>
+<script>
+  document.getElementById("payNowBtn")?.addEventListener("click", async () => {
+    const form = document.getElementById("checkoutForm");
+    const method = form.querySelector('input[name="payment_method"]:checked')?.value;
+
+    if (method === "COD" || method === "Wallet") {
+      form.submit();
+      return;
+    }
+
+    const res = await fetch("{{ url_for('payments.create_razorpay_order') }}", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ coupon_code: document.getElementById("couponCodeInput").value })
+    });
+    const orderData = await res.json();
+    if (!orderData.ok) {
+      alert(orderData.error || "Unable to initiate payment.");
+      return;
+    }
+
+    if (orderData.mode === "sandbox") {
+      form.submit();
+      return;
+    }
+
+    const rzp = new Razorpay({
+      key: orderData.key_id,
+      amount: orderData.amount_paise,
+      currency: orderData.currency,
+      name: "DigiMart",
+      description: "Verified Marketplace Order",
+      order_id: orderData.gateway_order_id,
+      prefill: {
+        name: "{{ current_user.full_name }}",
+        email: "{{ current_user.email }}",
+        contact: "{{ current_user.mobile }}"
+      },
+      theme: { color: "#0a2558" },
+      handler: function (response) {
+        document.getElementById("rzpOrderId").value = response.razorpay_order_id;
+        document.getElementById("rzpPaymentId").value = response.razorpay_payment_id;
+        document.getElementById("rzpSignature").value = response.razorpay_signature;
+        form.submit();
+      }
+    });
+    rzp.open();
+  });
+</script>
+{% endblock %}

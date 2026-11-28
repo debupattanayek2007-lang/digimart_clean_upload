@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Seller Order {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="card-premium">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2>Order {{ order.order_number }}</h2>
+      <span class="badge badge-info">{{ order.order_status }}</span>
+    </div>
+    <p><strong>Customer:</strong> {{ order.shipping_name }} ({{ order.shipping_mobile }})</p>
+    <p style="margin-bottom: 1rem;"><strong>Drop Address:</strong> {{ order.shipping_address }}</p>
+    <div class="table-wrap" style="margin-bottom: 1rem;">
+      <table class="data-table">
+        <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+        <tbody>
+          {% for i in order.items %}
+            <tr><td>{{ i.product_name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price|currency }}</td><td>{{ i.line_total|currency }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Your Net Settlement:</strong> {{ order.seller_net_amount|currency }} (after {{ order.commission_amount|currency }} platform fee)</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delivery Verification — Digital Market{% endblock %}
+{% block content %}
+<div class="card-premium" style="max-width: 560px; margin: 2rem auto; text-align: center; padding: 2.5rem;">
+  <h2>Delivery Partner Verification</h2>
+  <p style="margin: 0.75rem 0; color: var(--text-secondary);">Partner ID: <strong>{{ partner.partner_code }}</strong> • Vehicle: {{ partner.vehicle_type }}</p>
+  <span class="badge {% if partner.approval_status == 'approved' %}badge-success{% elif partner.approval_status == 'pending' %}badge-warning{% else %}badge-danger{% endif %}" style="font-size: 0.9rem;">
+    {{ partner.approval_status|upper }}
+  </span>
+  {% if partner.approval_status == 'approved' %}
+    <div style="margin-top: 1.5rem;"><a href="{{ url_for('delivery.dashboard') }}" class="btn-primary">Open Delivery Console</a></div>
+  {% endif %}
+</div>
+{% endblock %}

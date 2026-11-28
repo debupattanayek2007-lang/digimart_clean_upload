@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}All Marketplace Orders — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Order</th><th>Customer &rarr; Seller</th><th>Amount</th><th>Status</th><th>Dispatch</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><strong>{{ o.order_number }}</strong></td>
+            <td>{{ o.shipping_name }} &rarr; {{ o.seller.shop_name }}</td>
+            <td>{{ o.total_payable|currency }}<br><small>Fee: {{ o.commission_amount|currency }}</small></td>
+            <td><span class="badge badge-info">{{ o.order_status }}</span></td>
+            <td>
+              {% if o.order_status == 'Ready for Pickup' and o.delivery and not o.delivery.delivery_partner_id %}
+                <form action="{{ url_for('admin.auto_assign_delivery', delivery_id=o.delivery.id) }}" method="POST">
+                  <button type="submit" class="btn-primary" style="padding: 0.35rem 0.7rem;">Auto-Assign Rider</button>
+                </form>
+              {% elif o.delivery and o.delivery.partner %}
+                <small>Rider: {{ o.delivery.partner.partner_code }}</small>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

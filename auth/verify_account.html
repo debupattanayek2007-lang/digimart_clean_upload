@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Verify Email OTP — Digital Market{% endblock %}
+{% block content %}
+<div class="card-premium" style="max-width: 440px; margin: 2rem auto; text-align: center; padding: 2.25rem;">
+  <h2 style="margin-bottom: 0.5rem;">Verify Your Email</h2>
+  <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+    Enter the 6-digit verification code sent to <strong>{{ email }}</strong>
+  </p>
+  <form method="POST">
+    <div class="form-group">
+      <input type="text" name="otp" maxlength="6" required class="form-control"
+             style="text-align: center; font-size: 1.4rem; letter-spacing: 0.4rem; font-weight: 800;"
+             placeholder="000000" />
+    </div>
+    <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Verify & Activate Account</button>
+  </form>
+</div>
+{% endblock %}

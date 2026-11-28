@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — Digital Market{% endblock %}
+
+{% block content %}
+<div class="card-premium" style="max-width: 720px; margin: 1.5rem auto; text-align: center; padding: 2.5rem;">
+  <span class="badge badge-success" style="font-size: 0.85rem; margin-bottom: 0.75rem;">ORDER CONFIRMED</span>
+  <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">Thank You for Your Order!</h1>
+  <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Checkout Reference: <strong>{{ group_id }}</strong>. Separate seller sub-orders have been dispatched for fulfillment.</p>
+
+  <div style="text-align: left; margin-bottom: 1.75rem;">
+    {% for order in orders %}
+      {% include 'components/order_card.html' %}
+    {% endfor %}
+  </div>
+
+  <a href="{{ url_for('orders.my_orders') }}" class="btn-primary">Track All My Orders</a>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Notifications — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2>Notifications & Alerts</h2>
+      <form action="{{ url_for('notifications.mark_read') }}" method="POST">
+        <button type="submit" class="btn-outline">Mark All Read</button>
+      </form>
+    </div>
+    {% for n in notifications %}
+      <div style="padding: 0.85rem 0; border-bottom: 1px solid var(--border-light);">
+        <strong>{{ n.title }}</strong>
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">{{ n.message }}</p>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted);">No notifications yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

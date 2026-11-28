@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Financial Reports & Interactive Analytics — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Gross Sales</div><div class="kpi-value">{{ kpis['total_sales']|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Marketplace Commission</div><div class="kpi-value" style="color: var(--brand-primary);">{{ kpis['total_commission']|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gateway Charges (Est.)</div><div class="kpi-value">{{ kpis['total_gateway_fees']|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">GST / Taxes on Fees</div><div class="kpi-value">{{ kpis['total_taxes']|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Settled Payouts</div><div class="kpi-value" style="color: var(--success);">{{ kpis['total_payouts']|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Customer Refunds</div><div class="kpi-value" style="color: var(--danger);">{{ kpis['total_refunds']|currency }}</div></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
+      <div class="card-premium">
+        <h3 style="margin-bottom: 1rem;">Financial Ledger Breakdown (₹)</h3>
+        <canvas id="adminFinanceChart" height="230"></canvas>
+      </div>
+      <div class="card-premium">
+        <h3 style="margin-bottom: 1rem;">Active Marketplace Roles</h3>
+        <canvas id="adminRolesChart" height="230"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://jsdelivr.net"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const finCtx = document.getElementById("adminFinanceChart");
+    if (finCtx) {
+      new Chart(finCtx, {
+        type: "bar",
+        data: {
+          labels: ["Gross Sales", "Commission", "Settled Payouts", "Refunds", "Taxes"],
+          datasets: [{
+            label: "Amount (₹)",
+            data: [
+              {{ kpis['total_sales'] }},
+              {{ kpis['total_commission'] }},
+              {{ kpis['total_payouts'] }},
+              {{ kpis['total_refunds'] }},
+              {{ kpis['total_taxes'] }}
+            ],
+            backgroundColor: ["#4f46e5", "#0ea5e9", "#10b981", "#ef4444", "#f59e0b"],
+            borderRadius: 8
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+
+    const roleCtx = document.getElementById("adminRolesChart");
+    if (roleCtx) {
+      new Chart(roleCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["Total Users", "Approved Sellers", "Approved Riders", "Total Orders"],
+          datasets: [{
+            data: [
+              {{ kpis['total_users'] }},
+              {{ kpis['active_sellers'] }},
+              {{ kpis['active_riders'] }},
+              {{ kpis['total_orders'] }}
+            ],
+            backgroundColor: ["#6366f1", "#10b981", "#f59e0b", "#0ea5e9"]
+          }]
+        },
+        options: { responsive: true }
+      });
+    }
+  });
+</script>
+{% endblock %}

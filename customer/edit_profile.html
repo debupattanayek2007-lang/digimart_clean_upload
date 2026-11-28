@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium" style="max-width: 520px;">
+    <h2 style="margin-bottom: 1rem;">Edit Profile</h2>
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" name="full_name" value="{{ current_user.full_name }}" required class="form-control" />
+      </div>
+      <button type="submit" class="btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

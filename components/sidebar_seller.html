@@ -1,0 +1,14 @@
+<aside class="sidebar-card">
+  <div style="padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+    <div style="font-weight: 800; font-size: 0.95rem;">{{ current_user.seller_profile.shop_name }}</div>
+    <div style="font-size: 0.78rem; color: var(--text-muted);">{{ current_user.seller_profile.seller_code }}</div>
+  </div>
+  <a href="{{ url_for('seller.dashboard') }}" class="sidebar-link">Seller Overview</a>
+  <a href="{{ url_for('seller.orders') }}" class="sidebar-link">Manage Orders</a>
+  <a href="{{ url_for('seller.my_products') }}" class="sidebar-link">My Products</a>
+  <a href="{{ url_for('seller.add_product') }}" class="sidebar-link">+ Add New Product</a>
+  <a href="{{ url_for('seller.inventory') }}" class="sidebar-link">Inventory & Stock</a>
+  <a href="{{ url_for('seller.earnings') }}" class="sidebar-link">Earnings & Escrow</a>
+  <a href="{{ url_for('seller.withdrawals') }}" class="sidebar-link">Withdrawals</a>
+  <a href="{{ url_for('seller.coupons') }}" class="sidebar-link">Promo Coupons</a>
+</aside>

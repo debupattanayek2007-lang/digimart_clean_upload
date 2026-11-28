@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div>
+    <h1 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 1.25rem;">Saved Wishlist</h1>
+    <div class="product-grid">
+      {% for w in wishlist_items %}
+        {% set product = w.product %}
+        {% include 'components/product_card.html' %}
+      {% else %}
+        <div class="card-premium" style="grid-column: 1 / -1; text-align: center; padding: 2.5rem;">
+          <p style="color: var(--text-secondary);">Your wishlist is empty.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

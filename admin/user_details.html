@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}User Details — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="card-premium">
+    <h2>User Account: {{ user.full_name }} ({{ user.public_uid }})</h2>
+    <p><strong>Email:</strong> {{ user.email }} • <strong>Mobile:</strong> {{ user.mobile }}</p>
+    <p><strong>Roles:</strong> {{ user.available_roles|join(', ')|title }}</p>
+    <div style="margin-top: 1rem;"><a href="{{ url_for('admin.users') }}" class="btn-outline">Back to Users</a></div>
+  </div>
+</div>
+{% endblock %}

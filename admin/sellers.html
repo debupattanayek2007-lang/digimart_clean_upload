@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Manage Sellers — Admin{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_admin.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Code</th><th>Shop & Owner</th><th>PIN</th><th>Status</th><th>Approve / Commission</th></tr></thead>
+      <tbody>
+        {% for s in sellers %}
+          <tr>
+            <td><code>{{ s.seller_code }}</code></td>
+            <td><strong>{{ s.shop_name }}</strong><br><small>{{ s.seller_name }} ({{ s.user.public_uid }})</small></td>
+            <td>{{ s.pickup_pin_code }}</td>
+            <td><span class="badge {% if s.approval_status == 'approved' %}badge-success{% elif s.approval_status == 'pending' %}badge-warning{% else %}badge-danger{% endif %}">{{ s.approval_status|upper }}</span></td>
+            <td>
+              <form action="{{ url_for('admin.seller_decision', seller_id=s.id) }}" method="POST" style="display: flex; gap: 0.4rem; align-items: center;">
+                <input type="number" step="0.5" name="custom_commission_rate" value="{{ s.custom_commission_rate or '' }}" placeholder="Fee %" class="form-control" style="width: 80px; padding: 0.35rem;" />
+                <button name="decision" value="approved" class="btn-primary" style="padding: 0.35rem 0.7rem;">Approve</button>
+                <button name="decision" value="suspended" class="btn-outline" style="padding: 0.35rem 0.7rem; color: var(--danger);">Suspend</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

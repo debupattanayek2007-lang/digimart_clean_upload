@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart — Digital Market{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem;">Your Shopping Cart</h1>
+
+{% if summary['items'] %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start;">
+  <div class="card-premium">
+    {% for item in summary['items'] %}
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border-light);">
+        <div>
+          <h3 style="font-size: 1rem;">{{ item.product.name }}</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">Seller: {{ item.product.seller.shop_name }} • Unit Price: {{ item.product.selling_price|currency }}</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <form action="{{ url_for('cart.update_item', item_id=item.id) }}" method="POST" style="display: flex; gap: 0.4rem;">
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.product.stock_available }}" class="form-control" style="width: 72px; padding: 0.4rem;" />
+            <button type="submit" class="btn-outline" style="padding: 0.4rem 0.75rem;">Update</button>
+          </form>
+          <strong>{{ item.line_total|currency }}</strong>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card-premium">
+    <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+    <form method="GET" style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+      <input type="text" name="coupon" value="{{ summary['applied_coupon'] or '' }}" class="form-control" placeholder="Promo code (e.g. WELCOME100)" />
+      <button type="submit" class="btn-outline">Apply</button>
+    </form>
+
+    <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; justify-content: space-between;"><span>Items Subtotal:</span><strong>{{ summary['subtotal']|currency }}</strong></div>
+      <div style="display: flex; justify-content: space-between;"><span>Delivery ({{ summary['seller_count'] }} seller shipment):</span><strong>{{ summary['delivery_total']|currency }}</strong></div>
+      <div style="display: flex; justify-content: space-between; color: var(--success);"><span>Coupon Discount:</span><strong>-{{ summary['discount']|currency }}</strong></div>
+      <div style="display: flex; justify-content: space-between; font-size: 1.15rem; padding-top: 0.6rem; border-top: 1px solid var(--border-light);">
+        <span>Grand Total:</span><strong>{{ summary['grand_total']|currency }}</strong>
+      </div>
+    </div>
+
+    <a href="{{ url_for('cart.checkout', coupon=summary['applied_coupon'] or '') }}" class="btn-primary" style="width: 100%; padding: 0.85rem;">
+      Proceed to Checkout
+    </a>
+  </div>
+</div>
+{% else %}
+  <div class="card-premium" style="text-align: center; padding: 3.5rem;">
+    <h3>Your cart is currently empty</h3>
+    <p style="color: var(--text-secondary); margin: 0.5rem 0 1.5rem;">Discover local and verified seller products across all categories.</p>
+    <a href="{{ url_for('customer.shop') }}" class="btn-primary">Browse Products</a>
+  </div>
+{% endif %}
+{% endblock %}

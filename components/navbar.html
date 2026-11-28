@@ -1,0 +1,57 @@
+<header class="navbar-glass">
+  <div class="navbar-inner">
+    <a href="{{ url_for('home.index') }}" class="brand-logo" style="display: flex; align-items: center; gap: 0.65rem;">
+      <img src="{{ url_for('static', filename='images/logo/digimart_logo.png') }}"
+           alt="DigiMart Logo"
+           style="height: 44px; width: auto; border-radius: 8px; object-fit: contain;" />
+      <span style="font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em;">
+        <span style="color: #0a2558;">Digi</span><span style="color: #ff6b00;">Mart</span>
+      </span>
+    </a>
+
+    {% if current_user.is_authenticated %}
+      <!-- UNIFIED ONE-ACCOUNT ROLE SWITCHER -->
+      <nav class="role-switcher-bar">
+        <a href="{{ url_for('auth.switch_role', role='customer') }}"
+           class="role-pill {% if request.path.startswith('/customer') or request.path.startswith('/cart') or request.path.startswith('/orders') %}active{% endif %}">
+          Customer
+        </a>
+        <a href="{{ url_for('auth.switch_role', role='seller') if current_user.seller_profile else url_for('seller.register') }}"
+           class="role-pill {% if request.path.startswith('/seller') %}active{% endif %}">
+          Seller {% if not current_user.seller_profile %}<small>(+Activate)</small>{% endif %}
+        </a>
+        <a href="{{ url_for('auth.switch_role', role='delivery') if current_user.delivery_profile else url_for('delivery.register') }}"
+           class="role-pill {% if request.path.startswith('/delivery') %}active{% endif %}">
+          Delivery {% if not current_user.delivery_profile %}<small>(+Activate)</small>{% endif %}
+        </a>
+        {% if current_user.is_admin %}
+          <a href="{{ url_for('admin.dashboard') }}"
+             class="role-pill {% if request.path.startswith('/admin') %}active{% endif %}">
+            Admin
+          </a>
+        {% endif %}
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="{{ url_for('cart.view_cart') }}" class="btn-outline" style="padding: 0.45rem 0.9rem;">
+          Cart ({{ current_user.cart_items|length }})
+        </a>
+        <a href="{{ url_for('notifications.index') }}" class="btn-outline" style="padding: 0.45rem 0.8rem;">
+          Alerts
+        </a>
+        <a href="{{ url_for('customer.profile') }}" style="font-size: 0.85rem; font-weight: 700;">
+          {{ current_user.public_uid }}
+        </a>
+        <a href="{{ url_for('auth.logout') }}" style="font-size: 0.82rem; color: var(--danger); font-weight: 600;">
+          Logout
+        </a>
+      </div>
+    {% else %}
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="{{ url_for('customer.shop') }}" class="btn-outline">Browse Shop</a>
+        <a href="{{ url_for('auth.login') }}" class="btn-outline">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="btn-primary">Register</a>
+      </div>
+    {% endif %}
+  </div>
+</header>

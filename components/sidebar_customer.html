@@ -1,0 +1,16 @@
+<aside class="sidebar-card">
+  <div style="padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+    <div style="font-weight: 800; font-size: 0.95rem;">{{ current_user.full_name }}</div>
+    <div style="font-size: 0.78rem; color: var(--text-muted);">ID: {{ current_user.public_uid }}</div>
+  </div>
+  <a href="{{ url_for('customer.dashboard') }}" class="sidebar-link">Dashboard</a>
+  <a href="{{ url_for('customer.shop') }}" class="sidebar-link">Browse Shop</a>
+  <a href="{{ url_for('cart.view_cart') }}" class="sidebar-link">My Cart</a>
+  <a href="{{ url_for('orders.my_orders') }}" class="sidebar-link">My Orders & Tracking</a>
+  <a href="{{ url_for('wishlist.view_wishlist') }}" class="sidebar-link">Wishlist</a>
+  <a href="{{ url_for('customer.wallet') }}" class="sidebar-link">Wallet ({{ current_user.wallet.balance|currency if current_user.wallet else '₹0.00' }})</a>
+  <a href="{{ url_for('customer.addresses') }}" class="sidebar-link">Saved Addresses</a>
+  <a href="{{ url_for('returns.index') }}" class="sidebar-link">Returns & Refunds</a>
+  <a href="{{ url_for('support.index') }}" class="sidebar-link">Help & Support</a>
+  <a href="{{ url_for('customer.profile') }}" class="sidebar-link">Account Profile</a>
+</aside>

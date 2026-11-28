@@ -1,0 +1,10 @@
+<aside class="sidebar-card">
+  <div style="padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+    <div style="font-weight: 800; font-size: 0.95rem;">Delivery Console</div>
+    <div style="font-size: 0.78rem; color: var(--text-muted);">{{ current_user.delivery_profile.partner_code }}</div>
+  </div>
+  <a href="{{ url_for('delivery.dashboard') }}" class="sidebar-link">Active Jobs & Console</a>
+  <a href="{{ url_for('delivery.delivery_history') }}" class="sidebar-link">Completed Deliveries</a>
+  <a href="{{ url_for('delivery.earnings') }}" class="sidebar-link">Delivery Earnings</a>
+  <a href="{{ url_for('delivery.withdrawals') }}" class="sidebar-link">Payout Withdrawals</a>
+</aside>
