@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Order Details {{ order.order_number }} — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="card-premium">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <h1 style="font-size: 1.5rem; font-weight: 800;">Order {{ order.order_number }}</h1>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span class="badge badge-info">{{ order.order_status }}</span>
+          {% if order.order_status == 'Delivered' %}
+            <a href="{{ url_for('orders.download_invoice', order_id=order.id) }}" target="_blank" class="btn-primary" style="padding: 0.45rem 0.95rem;">
+              Download PDF Invoice
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Delivery Address: <strong>{{ order.shipping_name }}</strong>, {{ order.shipping_address }} ({{ order.shipping_mobile }})
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 1.25rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Unit Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order.items %}
+              <tr>
+                <td>
+                  <strong>{{ item.product_name }}</strong>
+                  {% if order.order_status == 'Delivered' %}
+                    <form action="{{ url_for('reviews.add_review') }}" method="POST" style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                      <input type="hidden" name="product_id" value="{{ item.product_id }}" />
+                      <input type="hidden" name="order_id" value="{{ order.id }}" />
+                      <select name="rating" class="form-control" style="width: 95px; padding: 0.35rem;">
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★</option>
+                        <option value="3">★★★</option>
+                        <option value="2">★★</option>
+                        <option value="1">★</option>
+                      </select>
+                      <input type="text" name="comment" placeholder="Write a verified review..." class="form-control" style="width: 220px; padding: 0.35rem;" />
+                      <button type="submit" class="btn-outline" style="padding: 0.35rem 0.75rem;">Rate</button>
+                    </form>
+                  {% endif %}
+                </td>
+                <td>{{ item.unit_price|currency }}</td>
+                <td>{{ item.quantity }}</td>
+                <td><strong>{{ item.line_total|currency }}</strong></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          Subtotal: {{ order.subtotal_amount|currency }} • Delivery: {{ order.delivery_charge|currency }} •
+          <strong>Paid: {{ order.total_payable|currency }}</strong> ({{ order.payment_method }})
+        </div>
+
+        {% if order.is_cancellable %}
+          <form action="{{ url_for('orders.cancel_order', order_id=order.id) }}" method="POST" onsubmit="return confirmAction('Cancel this order and refund to wallet?');">
+            <input type="hidden" name="reason" value="Customer requested cancellation" />
+            <button type="submit" class="btn-outline" style="color: var(--danger); border-color: var(--danger);">Cancel Order</button>
+          </form>
+        {% endif %}
+      </div>
+
+      {% if order.is_returnable %}
+        <form action="{{ url_for('returns.request_return', order_id=order.id) }}" method="POST" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light); display: flex; gap: 0.75rem;">
+          <input type="text" name="reason" required placeholder="Reason for return request..." class="form-control" />
+          <button type="submit" class="btn-outline">Request Return</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <!-- CUSTOMER <-> SELLER ORDER CHAT -->
+    <div class="card-premium">
+      <h3 style="margin-bottom: 1rem;">Direct Chat with Seller ({{ order.seller.shop_name }})</h3>
+      <div style="max-height: 260px; overflow-y: auto; background: #f8fafc; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.65rem;">
+        {% for msg in order.chat_messages %}
+          <div style="align-self: {% if msg.sender_id == current_user.id %}flex-end{% else %}flex-start{% endif %}; max-width: 75%; background: {% if msg.sender_id == current_user.id %}var(--brand-primary){% else %}#ffffff{% endif %}; color: {% if msg.sender_id == current_user.id %}#ffffff{% else %}var(--text-primary){% endif %}; padding: 0.65rem 0.95rem; border-radius: 14px; border: 1px solid var(--border-light); font-size: 0.88rem;">
+            <div style="font-size: 0.72rem; opacity: 0.8; margin-bottom: 0.2rem;">{{ msg.sender.full_name }} ({{ msg.sender_role|title }})</div>
+            <div>{{ msg.message }}</div>
+          </div>
+        {% else %}
+          <p style="color: var(--text-muted); font-size: 0.86rem;">No messages yet. Ask the seller about packaging, delivery time, or product details.</p>
+        {% endfor %}
+      </div>
+
+      <form action="{{ url_for('orders.send_order_chat', order_id=order.id) }}" method="POST" style="display: flex; gap: 0.6rem;">
+        <input type="text" name="message" required placeholder="Type a message to the seller..." class="form-control" />
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

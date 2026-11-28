@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Seller Sales Analytics — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  {% set s = current_user.seller_profile %}
+
+  <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total Settled Revenue</div><div class="kpi-value">{{ s.total_earned|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Withdrawable Now</div><div class="kpi-value" style="color: var(--success);">{{ s.withdrawable_balance|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Escrow Pending Delivery</div><div class="kpi-value" style="color: var(--warning);">{{ s.escrow_balance|currency }}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Sub-Orders</div><div class="kpi-value">{{ s.orders|length }}</div></div>
+    </div>
+
+    <div class="card-premium" style="max-width: 720px;">
+      <h3 style="margin-bottom: 1rem;">Seller Earnings & Escrow Distribution</h3>
+      <canvas id="sellerEarningsChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://jsdelivr.net"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const ctx = document.getElementById("sellerEarningsChart");
+    if (ctx) {
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Withdrawable Balance", "Escrow (In Transit)", "Lifetime Settled"],
+          datasets: [{
+            label: "Seller Balance (₹)",
+            data: [{{ s.withdrawable_balance }}, {{ s.escrow_balance }}, {{ s.total_earned }}],
+            backgroundColor: ["#10b981", "#f59e0b", "#4f46e5"],
+            borderRadius: 8
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+  });
+</script>
+{% endblock %}

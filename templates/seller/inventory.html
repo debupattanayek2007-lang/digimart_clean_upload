@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inventory Management — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Product</th><th>Current Stock</th><th>Update Quantity</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td><strong>{{ p.name }}</strong> ({{ p.product_code }})</td>
+            <td><span class="badge {% if p.stock_available <= 5 %}badge-danger{% else %}badge-success{% endif %}">{{ p.stock_available }} units</span></td>
+            <td>
+              <form method="POST" style="display: flex; gap: 0.5rem;">
+                <input type="hidden" name="product_id" value="{{ p.id }}" />
+                <input type="number" name="stock_quantity" value="{{ p.stock_available }}" min="0" class="form-control" style="width: 100px; padding: 0.4rem;" />
+                <button type="submit" class="btn-outline" style="padding: 0.4rem 0.8rem;">Save</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

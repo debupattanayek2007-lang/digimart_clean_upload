@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Delivery Ledger Transactions — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Txn ID</th><th>Type</th><th>Amount</th><th>Description</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr>
+            <td><code>{{ t.txn_uid }}</code></td>
+            <td><span class="badge {% if t.txn_type == 'credit' %}badge-success{% else %}badge-danger{% endif %}">{{ t.txn_type|upper }}</span></td>
+            <td><strong>{{ t.amount|currency }}</strong></td>
+            <td>{{ t.description }}</td>
+            <td>{{ t.created_at.strftime('%d %b %Y') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

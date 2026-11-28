@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Become a Seller — Digital Market{% endblock %}
+{% block content %}
+<div class="card-premium" style="max-width: 640px; margin: 1.5rem auto; padding: 2.25rem;">
+  <h1 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 0.35rem;">Activate Seller Storefront</h1>
+  <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+    Register your shop under your unified ID <strong>{{ current_user.public_uid }}</strong>.
+  </p>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label class="form-label">Seller Legal Name *</label>
+        <input type="text" name="seller_name" value="{{ current_user.full_name }}" required class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Shop / Brand Name *</label>
+        <input type="text" name="shop_name" required class="form-control" placeholder="e.g. Bengal Handloom Store" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Shop Description</label>
+      <textarea name="shop_description" rows="2" class="form-control" placeholder="What products do you sell?"></textarea>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label class="form-label">Business Contact Number *</label>
+        <input type="text" name="contact_number" value="{{ current_user.mobile }}" oninput="validateMobileInput(this)" required class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Primary Business Category *</label>
+        <input type="text" name="business_category" required class="form-control" placeholder="Electronics, Fashion, Home..." />
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label class="form-label">Warehouse / Shop Pickup Address *</label>
+        <input type="text" name="pickup_address" required class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pickup PIN Code *</label>
+        <input type="text" name="pickup_pin_code" oninput="validatePinInput(this)" required class="form-control" />
+      </div>
+    </div>
+
+    <h3 style="font-size: 1rem; margin: 1rem 0 0.75rem;">Payout & Verification Details</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group"><label class="form-label">Bank Account Holder</label><input type="text" name="bank_account_name" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">Account Number</label><input type="text" name="bank_account_number" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">IFSC Code</label><input type="text" name="ifsc_code" class="form-control" /></div>
+      <div class="form-group"><label class="form-label">UPI ID for Fast Payouts *</label><input type="text" name="upi_id" required class="form-control" placeholder="shopname@upi" /></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">GST / Shop Licence / ID Document (PDF or Image)</label>
+      <input type="file" name="verification_doc" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Submit Seller Application</button>
+  </form>
+</div>
+{% endblock %}

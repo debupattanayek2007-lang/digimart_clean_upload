@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Saved Addresses — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+      <h1 style="font-size: 1.6rem; font-weight: 800;">Saved Delivery Addresses</h1>
+      <a href="{{ url_for('customer.add_address') }}" class="btn-primary">+ Add New Address</a>
+    </div>
+    {% for addr in addresses %}
+      <div class="card-premium" style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <strong>{{ addr.label }} — {{ addr.recipient_name }}</strong>
+          {% if addr.is_default %}<span class="badge badge-success">Default</span>{% endif %}
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.35rem;">{{ addr.formatted }} • Mobile: {{ addr.mobile }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

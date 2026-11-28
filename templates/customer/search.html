@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Search Results — Digital Market{% endblock %}
+
+{% block content %}
+<div class="card-premium" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">
+    Search Marketplace {% if query %}for "{{ query }}"{% endif %}
+  </h1>
+  <form method="GET" action="{{ url_for('customer.shop') }}" style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.85rem; align-items: end;">
+    <div>
+      <label class="form-label">Keywords</label>
+      <input type="text" name="q" value="{{ query or '' }}" class="form-control" placeholder="Search products..." />
+    </div>
+    <div>
+      <label class="form-label">Category</label>
+      <select name="category" class="form-control">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if selected_category == c.id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label">PIN Code</label>
+      <input type="text" name="pin" value="{{ pin_code or '' }}" oninput="validatePinInput(this)" class="form-control" placeholder="e.g. 742101" />
+    </div>
+    <button type="submit" class="btn-primary" style="height: 44px;">Search</button>
+  </form>
+</div>
+
+<div class="product-grid">
+  {% for product in products %}
+    {% include 'components/product_card.html' %}
+  {% else %}
+    <div class="card-premium" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+      <h3>No products matched your search</h3>
+      <p style="color: var(--text-secondary);">Try broader keywords or clear your PIN code filter.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

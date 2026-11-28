@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Packing & Dispatch Queue — Seller{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 1rem;">Packing & Pickup Queue</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">Pack accepted orders and mark them <strong>Ready for Pickup</strong> to dispatch delivery partners.</p>
+    <a href="{{ url_for('seller.orders') }}" class="btn-primary">Open Active Order Queue</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Help & Support — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="card-premium">
+      <h2 style="margin-bottom: 1rem;">Raise a Support Ticket</h2>
+      <form method="POST">
+        <div class="form-group"><label class="form-label">Subject</label><input type="text" name="subject" required class="form-control" /></div>
+        <div class="form-group"><label class="form-label">Describe Your Issue</label><textarea name="message" rows="3" required class="form-control"></textarea></div>
+        <button type="submit" class="btn-primary">Submit Ticket</button>
+      </form>
+    </div>
+
+    <div class="card-premium">
+      <h3 style="margin-bottom: 1rem;">My Support Tickets</h3>
+      {% for t in tickets %}
+        <div style="padding: 0.85rem 0; border-bottom: 1px solid var(--border-light);">
+          <div style="display: flex; justify-content: space-between;">
+            <strong>{{ t.ticket_uid }}: {{ t.subject }}</strong>
+            <span class="badge badge-info">{{ t.status|upper }}</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">{{ t.message }}</p>
+          {% if t.admin_reply %}<p style="font-size: 0.86rem; color: var(--success); margin-top: 0.35rem;"><strong>Admin Reply:</strong> {{ t.admin_reply }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

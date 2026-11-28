@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delivery Partner Profile — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 1rem;">Delivery Partner Profile</h2>
+    {% set dp = current_user.delivery_profile %}
+    <p><strong>Partner ID:</strong> {{ dp.partner_code }} (Unified User: {{ current_user.public_uid }})</p>
+    <p><strong>Vehicle:</strong> {{ dp.vehicle_type }} — {{ dp.vehicle_number or 'N/A' }}</p>
+    <p><strong>Driving Licence:</strong> {{ dp.driving_license_no or 'N/A' }}</p>
+    <p><strong>Service PIN Codes:</strong> {{ dp.service_pin_codes }}</p>
+    <p><strong>Payout UPI / Bank:</strong> {{ dp.upi_id or dp.bank_details }}</p>
+    <p><strong>Status:</strong> <span class="badge badge-success">{{ dp.approval_status|upper }}</span></p>
+  </div>
+</div>
+{% endblock %}

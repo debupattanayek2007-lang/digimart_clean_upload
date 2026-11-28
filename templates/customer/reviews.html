@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Reviews — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 1rem;">My Product Reviews</h2>
+    {% for r in reviews %}
+      <div style="padding: 0.85rem 0; border-bottom: 1px solid var(--border-light);">
+        <strong>{{ r.product.name }}</strong> • ★ {{ r.rating }}/5
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">{{ r.comment }}</p>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted);">You haven't reviewed any delivered products yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

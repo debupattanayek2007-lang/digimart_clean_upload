@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delivery Operations — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 0.75rem;">Active Delivery & Availability Console</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">Toggle online availability, confirm seller pickups, and verify customer 4-digit OTPs from your live console.</p>
+    <a href="{{ url_for('delivery.dashboard') }}" class="btn-primary">Open Live Console</a>
+  </div>
+</div>
+{% endblock %}

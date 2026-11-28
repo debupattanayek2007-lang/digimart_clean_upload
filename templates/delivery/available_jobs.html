@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Available Delivery Jobs — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+  <div class="card-premium">
+    <h2 style="margin-bottom: 1rem;">Open Pickup Jobs Near You</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">View and accept orders marked Ready for Pickup in your PIN zone.</p>
+    <a href="{{ url_for('delivery.dashboard') }}" class="btn-primary">Go to Live Job Console</a>
+  </div>
+</div>
+{% endblock %}

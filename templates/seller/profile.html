@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Seller Store Profile — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="card-premium">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+      <h2>Storefront Profile</h2>
+      <a href="{{ url_for('seller.dashboard') }}" class="btn-outline">Back to Overview</a>
+    </div>
+    {% set s = current_user.seller_profile %}
+    <p><strong>Seller Code:</strong> {{ s.seller_code }}</p>
+    <p><strong>Shop Name:</strong> {{ s.shop_name }}</p>
+    <p><strong>Description:</strong> {{ s.shop_description or 'N/A' }}</p>
+    <p><strong>Pickup Address:</strong> {{ s.pickup_address }} ({{ s.pickup_pin_code }})</p>
+    <p><strong>Payout UPI / Bank:</strong> {{ s.upi_id or s.bank_account_number }}</p>
+    <p><strong>Verification Status:</strong> <span class="badge badge-success">{{ s.approval_status|upper }}</span></p>
+  </div>
+</div>
+{% endblock %}

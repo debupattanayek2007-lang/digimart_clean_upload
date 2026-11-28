@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Seller View{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div class="card-premium">
+    <h2>{{ product.name }} ({{ product.product_code }})</h2>
+    <p style="color: var(--text-secondary); margin: 0.5rem 0 1rem;">{{ product.description }}</p>
+    <p><strong>Price:</strong> {{ product.price|currency }} • <strong>Selling Price:</strong> {{ product.selling_price|currency }}</p>
+    <p><strong>Stock Available:</strong> {{ product.stock_available }} units • <strong>Serviceable PINs:</strong> {{ product.serviceable_pins }}</p>
+    <div style="margin-top: 1.25rem;">
+      <a href="{{ url_for('seller.my_products') }}" class="btn-outline">Back to Catalog</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

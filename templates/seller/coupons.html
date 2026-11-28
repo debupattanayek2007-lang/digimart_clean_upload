@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Seller Promo Coupons — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="card-premium">
+      <h2 style="margin-bottom: 1rem;">Create Seller Promotional Offer</h2>
+      <form method="POST" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 0.75rem; align-items: end;">
+        <div><label class="form-label">Coupon Code</label><input type="text" name="code" required placeholder="SHOP50" class="form-control" /></div>
+        <div><label class="form-label">Type</label><select name="discount_type" class="form-control"><option value="flat">Flat (₹)</option><option value="percent">Percent (%)</option></select></div>
+        <div><label class="form-label">Value</label><input type="number" name="discount_value" required class="form-control" /></div>
+        <div><label class="form-label">Min Order (₹)</label><input type="number" name="min_order_amount" value="300" class="form-control" /></div>
+        <button type="submit" class="btn-primary" style="height: 44px;">Create</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for c in coupons %}
+            <tr><td><strong>{{ c.code }}</strong></td><td>{{ c.discount_value }} ({{ c.discount_type }})</td><td>{{ c.min_order_amount|currency }}</td><td><span class="badge badge-success">ACTIVE</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Live GPS Tracking {{ order.order_number }} — Digital Market{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com" />
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <div>
+        <h1 style="font-size: 1.5rem; font-weight: 800;">Live GPS Order Tracking</h1>
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">Order: <strong>{{ order.order_number }}</strong> • Seller: {{ order.seller.shop_name }}</p>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 0.78rem; color: var(--text-muted);">DOORSTEP DELIVERY OTP</div>
+        <span class="badge badge-warning" style="font-size: 1.15rem; font-family: monospace;">{{ order.delivery_otp }}</span>
+      </div>
+    </div>
+
+    <div class="stepper-list">
+      {% for node in timeline %}
+        <div class="step-node {% if node.current %}current{% elif node.completed %}done{% endif %}">
+          <div>{{ loop.index }}. {{ node.step }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- LIVE INTERACTIVE GPS MAP -->
+    <div style="margin-top: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+        <h3 style="font-size: 1.05rem;">Live Rider Location Map</h3>
+        <span id="liveRiderStatusText" style="font-size: 0.84rem; color: var(--brand-primary); font-weight: 600;">Connecting to GPS...</span>
+      </div>
+      <div id="liveOrderMap" style="height: 360px; width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border-light); z-index: 1;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com"></script>
+<script src="{{ url_for('static', filename='js/tracking.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    initCustomerLiveMap({{ order.id }}, "liveOrderMap", "liveRiderStatusText");
+  });
+</script>
+{% endblock %}

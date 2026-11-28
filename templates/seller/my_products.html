@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My Products — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_seller.html' %}
+  <div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+      <h1 style="font-size: 1.6rem; font-weight: 800;">My Product Catalog</h1>
+      <a href="{{ url_for('seller.add_product') }}" class="btn-primary">+ Add New Product</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Code</th><th>Product</th><th>Price</th><th>Stock</th><th>PINs</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td><code>{{ p.product_code }}</code></td>
+              <td><strong>{{ p.name }}</strong><br><small style="color: var(--text-muted);">{{ p.category.name }}</small></td>
+              <td>{{ p.selling_price|currency }}</td>
+              <td><strong>{{ p.stock_available }}</strong></td>
+              <td>{{ p.serviceable_pins }}</td>
+              <td><span class="badge badge-success">{{ p.approval_status|upper }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No products listed yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Browse Marketplace — Digital Market{% endblock %}
+
+{% block content %}
+<div class="card-premium" style="margin-bottom: 2rem;">
+  <form method="GET" action="{{ url_for('customer.shop') }}" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 0.85rem; align-items: end;">
+    <div>
+      <label class="form-label">Search</label>
+      <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Product name or keyword..." />
+    </div>
+    <div>
+      <label class="form-label">Category</label>
+      <select name="category" class="form-control">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if selected_category == c.id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="form-label">PIN Availability</label>
+      <input type="text" name="pin" value="{{ pin_code }}" oninput="validatePinInput(this)" class="form-control" placeholder="e.g. 742101" />
+    </div>
+    <div>
+      <label class="form-label">Sort By</label>
+      <select name="sort" class="form-control">
+        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+        <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Top Rated</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary" style="height: 44px;">Filter</button>
+  </form>
+</div>
+
+<div class="product-grid">
+  {% for product in products %}
+    {% include 'components/product_card.html' %}
+  {% else %}
+    <div class="card-premium" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+      <h3>No matching products found</h3>
+      <p style="color: var(--text-secondary);">Try clearing your PIN code or search filters.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

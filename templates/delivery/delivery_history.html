@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Completed Deliveries — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_delivery.html' %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Order</th><th>Drop Location</th><th>Fee Earned</th><th>Delivered At</th></tr></thead>
+      <tbody>
+        {% for d in deliveries %}
+          <tr>
+            <td><strong>{{ d.order.order_number }}</strong></td>
+            <td>{{ d.drop_address }}</td>
+            <td><strong style="color: var(--success);">{{ d.delivery_fee|currency }}</strong></td>
+            <td>{{ d.delivered_at.strftime('%d %b %Y, %I:%M %p') if d.delivered_at else 'Completed' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No completed deliveries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

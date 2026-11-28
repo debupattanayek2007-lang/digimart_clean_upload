@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Become a Delivery Partner — Digital Market{% endblock %}
+{% block content %}
+<div class="card-premium" style="max-width: 600px; margin: 1.5rem auto; padding: 2.25rem;">
+  <h1 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 0.35rem;">Register as a Delivery Partner</h1>
+  <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+    Link rider earnings directly to your unified ID <strong>{{ current_user.public_uid }}</strong>.
+  </p>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label class="form-label">Vehicle Type *</label>
+        <select name="vehicle_type" required class="form-control">
+          {% for v in vehicle_types %}
+            <option value="{{ v }}">{{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vehicle Registration Number</label>
+        <input type="text" name="vehicle_number" class="form-control" placeholder="e.g. WB-58-AD-4521" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Driving Licence / Govt ID Number *</label>
+      <input type="text" name="driving_license_no" required class="form-control" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Serviceable PIN Codes (comma-separated, or ALL) *</label>
+      <input type="text" name="service_pin_codes" value="742101, 742102, ALL" required class="form-control" />
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group"><label class="form-label">Bank Details</label><input type="text" name="bank_details" class="form-control" placeholder="Bank Name & Last 4 Digits" /></div>
+      <div class="form-group"><label class="form-label">UPI ID for Payouts *</label><input type="text" name="upi_id" required class="form-control" placeholder="rider@upi" /></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Identity & Licence Document (PDF/Image)</label>
+      
+    </div>
+
+    <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">Submit Delivery Partner Application</button>
+  </form>
+</div>
+{% endblock %}

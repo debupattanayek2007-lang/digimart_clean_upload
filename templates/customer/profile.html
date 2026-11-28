@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Profile — Digital Market{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  {% include 'components/sidebar_customer.html' %}
+  <div class="card-premium">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+      <h2>Unified Account Profile</h2>
+      <a href="{{ url_for('customer.edit_profile') }}" class="btn-outline">Edit Profile</a>
+    </div>
+    <p><strong>Unique User ID:</strong> {{ current_user.public_uid }}</p>
+    <p><strong>Full Name:</strong> {{ current_user.full_name }}</p>
+    <p><strong>Email:</strong> {{ current_user.email }}</p>
+    <p><strong>Mobile:</strong> {{ current_user.mobile }}</p>
+    <p><strong>Enabled Roles:</strong> {{ current_user.available_roles|join(', ')|title }}</p>
+  </div>
+</div>
+{% endblock %}
