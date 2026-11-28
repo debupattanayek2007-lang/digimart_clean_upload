@@ -1,0 +1,28 @@
+@media (max-width: 1024px) {
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-card {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hero-banner {
+    padding: 2.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .role-switcher-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .page-container {
+    padding: 1rem;
+  }
+}

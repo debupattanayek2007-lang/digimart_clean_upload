@@ -1,0 +1,9 @@
+/* Modular stylesheet extension — inherits variables & components from style.css */
+.module-fade-in {
+  animation: fadeInSlide 0.25s ease-out;
+}
+
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

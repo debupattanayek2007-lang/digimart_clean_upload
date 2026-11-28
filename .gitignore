@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment secrets & local SQLite databases
+.env
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# User-uploaded KYC documents & runtime media
+static/uploads/*
+!static/uploads/.gitkeep
+private_docs/*
+!private_docs/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
